@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Cadastro{% endblock %}
+{% block header_title %}Bem-vindo!{% endblock %}
+{% block subtitle %}Preencha os campos abaixo para se cadastrar!{% endblock %}
+
+{% block content %}
+<form action="{% url 'accounts:cadastro' %}" method="POST">
+    {% csrf_token %}
+    <input type="text" placeholder="Username..." name="username">
+    <br>
+    <br>
+    <input type="email" placeholder="Email..." name="email">
+    <br>
+    <br>
+    <input type="password" placeholder="Senha..." name="password">
+    <br>
+    <br>
+    <button type="submit">Cadastrar</button>
+</form>
+<p>Já possui conta?
+    <a href="{% url 'accounts:login' %}">Entrar</a>
+  </p>
+{% endblock %}

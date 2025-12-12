@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Login{% endblock %}
+{% block header_title %}Bem-vindo!{% endblock %}
+<!---{% block subtitle %}{% endblock %}-->
+
+{% block content %}
+<form method="POST">
+    {% csrf_token %}
+    {{form}}
+    <br>  
+    <button type="submit">Entrar</button>
+
+    {% if error %}
+    <p style="color:red">{{ error }}</p>
+    {% endif %}
+</form>
+
+<p>Não tem conta?
+    <a href="{% url 'accounts:cadastro' %}">Cadastre-se</a>
+  </p>
+
+{% endblock %}

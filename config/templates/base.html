@@ -1,0 +1,27 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/base.css' %}">
+
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <title>{% block page_title %}Título{% endblock %}</title>
+
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+    <main class="main-card">
+      <h1 class="title">{% block header_title %}Título{% endblock %}</h1>
+      <h2 class="subtitle">{% block subtitle %}sub titulo{% endblock %}</h2>
+      <section class="content">{% block content %}{% endblock %}</section>
+    </main>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

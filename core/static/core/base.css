@@ -1,0 +1,53 @@
+:root{
+  --bg1:#c8f3ef;           /* claro (superior esquerdo) */
+  --bg2:#0b6e68;           /* escuro (inferior direito) */
+  --card:#ffffff;
+  --accent:#7a1f4d;        /* vinho dos títulos */
+  --text:#383838;
+  --radius:20px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* gradiente parecido com a imagem */
+  background: radial-gradient(circle at 15% 0%, var(--bg1) 0%, var(--bg2) 95%);
+  color:var(--text);
+}
+
+.main-card{
+  max-width: 820px;
+  margin: 72px auto;
+  padding: 48px 56px;
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.25);
+}
+
+.title{
+  font-family: "Bree Serif", Georgia, "Times New Roman", serif; /* serifona elegante */
+  font-size: clamp(34px, 4.5vw, 56px);
+  text-align: center;
+  color: var(--accent);
+  margin: 0 0 18px 0;
+  letter-spacing:.5px;
+}
+
+.subtitle{
+  font-family: "Bree Serif", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(20px, 2.2vw, 28px);
+  color: var(--accent);
+  margin: 0 0 20px 0;
+}
+
+.content p{
+  line-height: 1.75;
+  margin: 0 0 12px 0;
+}
+
+@media (max-width: 640px){
+  .main-card{ margin: 32px 16px; padding: 28px; }
+}

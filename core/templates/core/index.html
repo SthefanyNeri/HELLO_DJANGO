@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Lista de perguntas{% endblock %}
+{% block header_title %}Perguntas{% endblock %}
+{% block subtitle %}Escolha uma{% endblock %}
+
+
+{% block content %}
+  {% if latest_question_list %}
+    <ul>
+      {% for question in latest_question_list %}
+        <li>
+          <a href="{% url 'core:detail' pk=question.id %}">{{ question.question_text }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No questions are available.</p>
+  {% endif %}
+{% endblock %}
