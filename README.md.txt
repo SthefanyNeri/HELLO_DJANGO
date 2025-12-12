@@ -1,85 +1,123 @@
-# 25PE0915
+# Projeto Testes 2025
 
-Estudos sobre **automatização de testes** para aplicação no Suap.
+Estudos sobre automatização de testes unitários utilizando Django e Docker, aplicados a um sistema institucional, com foco em qualidade de software, confiabilidade e boas práticas de desenvolvimento.
 
+O projeto segue majoritariamente o tutorial oficial do Django e foi adaptado para execução em ambiente conteinerizado, permitindo padronização do ambiente e facilidade de manutenção.
 
 ## Começando
 
-Essas instruções permitirão que você obtenha uma cópia do projeto em operação na sua máquina local para fins de desenvolvimento e teste.
+Estas instruções permitem obter uma cópia do projeto em funcionamento na máquina local para fins de desenvolvimento, estudo e execução de testes automatizados.
 
-Consulte **[Implantação](#-implanta%C3%A7%C3%A3o)** para saber como implantar o projeto.
+## Pré-requisitos
 
+Git instalado  
+WSL2 com Ubuntu instalado  
+Docker Desktop com integração ao WSL2 habilitada  
+Visual Studio Code (opcional)
 
-### Pré-requisitos
+Não é necessário instalar Python ou Django localmente, pois todo o ambiente roda dentro do Docker.
 
-De que coisas você precisa para instalar o software e como instalá-lo?
+Verificações no terminal:
 
-```
-Dar exemplos
-```
+git --version  
+docker --version  
+docker compose version  
+wsl --list --verbose  
 
+## Instalação
 
-### Instalação
+Clonar o repositório:
 
-Uma série de exemplos passo-a-passo que informam o que você deve executar para ter um ambiente de desenvolvimento em execução.
+git clone <url-do-repositorio>
 
-Diga como essa etapa será:
+Acessar a pasta do projeto:
 
-```
-Dar exemplos
-```
+cd nome-do-projeto
 
-E repita:
+Construir a imagem Docker:
 
-```
-Até finalizar
-```
+docker compose build
 
-Termine com um exemplo de como obter dados do sistema ou como usá-los para uma pequena demonstração.
+Subir os containers:
 
+docker compose up
+
+Verificar se o container está rodando:
+
+docker compose ps
+
+Acessar o container da aplicação:
+
+docker compose exec web bash
+
+Criar migrações:
+
+python manage.py makemigrations
+
+Aplicar migrações:
+
+python manage.py migrate
+
+Criar superusuário (opcional):
+
+python manage.py createsuperuser
+
+Executar o servidor:
+
+python manage.py runserver 0.0.0.0:8000
+
+A aplicação estará disponível em:
+
+http://localhost:8000
 
 ## Executando os testes
 
-Explicar como executar os testes automatizados para este sistema.
+Executar todos os testes:
 
+docker compose exec web python manage.py test
+
+Executar testes do app core:
+
+docker compose exec web python manage.py test core
+
+Executar testes do app accounts:
+
+docker compose exec web python manage.py test accounts
+
+Os testes são executados em banco de dados temporário e de forma isolada.
 
 ## Implantação
 
-Adicione notas adicionais sobre como implantar isso em um sistema ativo
-
+Para implantação em ambiente ativo, recomenda-se o uso de servidor Linux com Docker, ajuste das variáveis de ambiente, configuração de banco de dados externo e execução das migrações antes da inicialização do serviço.
 
 ## Construído com
 
-Mencione as ferramentas que você usou para criar seu projeto
-
-* [Ferramenta](#) - O framework web usado
-
+Django  
+Docker  
+Docker Compose  
+Git  
+WSL2  
 
 ## Colaborando
 
-Por favor, leia o [COLABORACAO.md](#) para obter detalhes sobre o nosso código de conduta e o processo para nos enviar pedidos de solicitação.
-
+Siga boas práticas de versionamento, organização do código e escrita de testes automatizados ao contribuir com o projeto.
 
 ## Versão
 
-Nós usamos [GitLab](https://about.gitlab.com/) para controle de versão.
-
+O controle de versão do projeto é realizado utilizando GitLab.
 
 ## Autores
 
-Mencione todos aqueles que ajudaram a levantar o projeto desde o seu início
-
-* **Um desenvolvedor** - *Trabalho Inicial* - [umdesenvolvedor](https://github.com/linkParaPerfil)
-* **Fulano De Tal** - *Documentação* - [fulanodetal](https://github.com/linkParaPerfil)
-
+Sthefany Neri Silva – Desenvolvimento e testes unitários
 
 ## Licença
 
-Este projeto está sob a licença "sua licença". Veja arquivo [LICENSE.md](#) para detalhes.
+Projeto destinado a fins acadêmicos e educacionais.
 
+Consulte o arquivo LICENSE.md para mais detalhes.
 
 ## Agradecimentos
 
-* Convide alguém da equipe para uma cerveja 🍺;
-* Um agradecimento público;
-* etc.
+Comunidade Django  
+Documentação oficial do Django  
+Professores e orientadores
