@@ -1,4 +1,4 @@
-# Projeto Testes 2025
+# Testes Automatizados
 
 Estudos sobre automatização de testes unitários utilizando Django e Docker, aplicados a um sistema institucional, com foco em qualidade de software, confiabilidade e boas práticas de desenvolvimento.
 
